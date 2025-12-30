@@ -32,20 +32,20 @@ const Contact = () => {
                                     <div style={{ width: '100px', height: '100px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', position: 'absolute', bottom: '-20px', right: '-20px' }}></div>
                                 </div>
                             </div>
-                            <div className="col-md-7 p-5 bg-primary-red">
+                            <div className="col-md-7 p-5 bg-white">
                                 <form>
                                     <div className="row g-3">
                                         <div className="col-md-6">
-                                            <label className="form-label small text-gray">Full Name</label>
-                                            <input type="text" className="form-control" placeholder="John Doe" />
+                                            <label className="form-label small text-muted">Full Name</label>
+                                            <input type="text" className="form-control bg-light text-dark border-light-subtle" placeholder="John Doe" />
                                         </div>
                                         <div className="col-md-6">
-                                            <label className="form-label small text-gray">Email Address</label>
-                                            <input type="email" className="form-control" placeholder="john@example.com" />
+                                            <label className="form-label small text-muted">Email Address</label>
+                                            <input type="email" className="form-control bg-light text-dark border-light-subtle" placeholder="john@example.com" />
                                         </div>
                                         <div className="col-12 mt-3">
-                                            <label className="form-label small text-gray">Subject</label>
-                                            <select className="form-select">
+                                            <label className="form-label small text-muted">Subject</label>
+                                            <select className="form-select bg-light text-dark border-light-subtle">
                                                 <option>General Inquiry</option>
                                                 <option>Technical Support</option>
                                                 <option>Movie Submission</option>
@@ -53,11 +53,11 @@ const Contact = () => {
                                             </select>
                                         </div>
                                         <div className="col-12 mt-3">
-                                            <label className="form-label small text-gray">Message</label>
-                                            <textarea className="form-control" rows="5" placeholder="Your message here..."></textarea>
+                                            <label className="form-label small text-muted">Message</label>
+                                            <textarea className="form-control bg-light text-dark border-light-subtle" rows="5" placeholder="Your message here..."></textarea>
                                         </div>
                                         <div className="col-12 mt-4">
-                                            <button type="submit" className="btn btn-danger w-100 py-3 fw-bold d-flex align-items-center justify-content-center">
+                                            <button type="submit" className="btn btn-danger w-100 py-3 fw-bold d-flex align-items-center justify-content-center shadow-sm">
                                                 <Send size={18} className="me-2" /> SEND MESSAGE
                                             </button>
                                         </div>

@@ -32,16 +32,16 @@ const Auth = () => {
         <div className="container mt-5 pt-5">
             <div className="row justify-content-center">
                 <div className="col-md-5">
-                    <div className="card shadow-lg p-4 border-0" style={{ backgroundColor: 'rgba(26, 0, 0, 0.95)' }}>
+                    <div className="card shadow-lg p-4 border-light-subtle bg-white">
                         <div className="text-center mb-4">
-                            <h2 className="text-white fw-bold">
+                            <h2 className="text-dark fw-bold">
                                 {isLogin ? <><LogIn className="me-2 text-danger" /> login</> : <><UserPlus className="me-2 text-danger" /> Sign Up</>}
                             </h2>
-                            <p className="text-gray">{isLogin ? 'Welcome back! Please login to your account.' : 'Create an account to start reviewing movies.'}</p>
+                            <p className="text-muted">{isLogin ? 'Welcome back! Please login to your account.' : 'Create an account to start reviewing movies.'}</p>
                         </div>
 
                         {error && (
-                            <div className="alert alert-danger d-flex align-items-center" role="alert">
+                            <div className="alert alert-danger d-flex align-items-center border-0 shadow-sm" role="alert">
                                 <AlertCircle size={18} className="me-2" />
                                 {error}
                             </div>
@@ -49,10 +49,10 @@ const Auth = () => {
 
                         <form onSubmit={handleSubmit}>
                             <div className="mb-3">
-                                <label className="form-label text-gray small">Username</label>
+                                <label className="form-label text-muted small">Username</label>
                                 <input
                                     type="text"
-                                    className="form-control"
+                                    className="form-control bg-light text-dark border-light-subtle"
                                     value={username}
                                     onChange={(e) => setUsername(e.target.value)}
                                     required
@@ -60,10 +60,10 @@ const Auth = () => {
                                 />
                             </div>
                             <div className="mb-4">
-                                <label className="form-label text-gray small">Password</label>
+                                <label className="form-label text-muted small">Password</label>
                                 <input
                                     type="password"
-                                    className="form-control"
+                                    className="form-control bg-light text-dark border-light-subtle"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
                                     required
@@ -76,7 +76,7 @@ const Auth = () => {
                         </form>
 
                         <div className="text-center mt-4">
-                            <p className="text-gray small">
+                            <p className="text-muted small">
                                 {isLogin ? "Don't have an account?" : "Already have an account?"}
                                 <button
                                     className="btn btn-link text-danger text-decoration-none fw-bold p-0 ps-1"
@@ -88,7 +88,7 @@ const Auth = () => {
                         </div>
 
                         <div className="mt-3 text-center">
-                            <span className="badge bg-secondary opacity-50">Admin Hint: samri / samriunlimited</span>
+                            <span className="badge bg-light text-dark border border-danger opacity-75">Admin Hint: samri / samriunlimited</span>
                         </div>
                     </div>
                 </div>

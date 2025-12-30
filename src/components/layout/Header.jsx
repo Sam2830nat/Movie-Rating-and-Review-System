@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../../context/AuthContext';
 import { LogOut, User, Film, LayoutDashboard, Search } from 'lucide-react';
 
 const Header = () => {
@@ -13,11 +13,11 @@ const Header = () => {
     };
 
     return (
-        <nav className="navbar navbar-expand-lg navbar-dark sticky-top">
+        <nav className="navbar navbar-expand-lg navbar-light sticky-top">
             <div className="container">
                 <Link className="navbar-brand fw-bold d-flex align-items-center" to="/">
                     <Film className="me-2 text-danger" />
-                    <span className="text-white">MOVIE</span>
+                    <span className="text-dark">MOVIE</span>
                     <span className="text-danger">CENTRAL</span>
                 </Link>
                 <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -41,7 +41,7 @@ const Header = () => {
 
                     <form className="d-flex me-3">
                         <div className="input-group">
-                            <input className="form-control bg-dark text-white border-secondary" type="search" placeholder="Search movies..." aria-label="Search" />
+                            <input className="form-control bg-light text-dark border-secondary-subtle" type="search" placeholder="Search movies..." aria-label="Search" />
                             <button className="btn btn-outline-danger" type="submit">
                                 <Search size={18} />
                             </button>
@@ -52,20 +52,20 @@ const Header = () => {
                         {user ? (
                             <div className="nav-item dropdown">
                                 <a className="nav-link dropdown-toggle d-flex align-items-center" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
-                                    <User size={20} className="me-1" />
-                                    {user.name}
+                                    <User size={20} className="me-1 text-danger" />
+                                    <span className="text-dark">{user.name}</span>
                                 </a>
-                                <ul className="dropdown-menu dropdown-menu-end dropdown-menu-dark bg-primary-red">
+                                <ul className="dropdown-menu dropdown-menu-end border-0 shadow-lg">
                                     {user.role === 'admin' && (
                                         <>
-                                            <li><Link className="dropdown-item" to="/admin"><LayoutDashboard size={16} className="me-2" />Dashboard</Link></li>
+                                            <li><Link className="dropdown-item" to="/admin"><LayoutDashboard size={16} className="me-2 text-danger" />Dashboard</Link></li>
                                             <li><hr className="dropdown-divider" /></li>
                                         </>
                                     )}
                                     <li><Link className="dropdown-item" to="/profile">Profile</Link></li>
                                     <li><Link className="dropdown-item" to="/watchlist">Watchlist</Link></li>
                                     <li><hr className="dropdown-divider" /></li>
-                                    <li><button className="dropdown-item" onClick={handleLogout}><LogOut size={16} className="me-2" />Logout</button></li>
+                                    <li><button className="dropdown-item text-danger" onClick={handleLogout}><LogOut size={16} className="me-2" />Logout</button></li>
                                 </ul>
                             </div>
                         ) : (

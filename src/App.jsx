@@ -8,6 +8,7 @@ import Profile from './pages/Profile';
 import AdminDashboard from './pages/admin/Dashboard';
 import About from './pages/About';
 import Contact from './pages/Contact';
+import Movies from './pages/Movies';
 import { AuthProvider, useAuth } from './context/AuthContext';
 
 const ProtectedRoute = ({ children, adminOnly = false }) => {
@@ -24,6 +25,7 @@ function App() {
                 <Layout>
                     <Routes>
                         <Route path="/" element={<Home />} />
+                        <Route path="/movies" element={<Movies />} />
                         <Route path="/login" element={<Login />} />
                         <Route path="/movie/:id" element={<MovieDetails />} />
                         <Route path="/about" element={<About />} />

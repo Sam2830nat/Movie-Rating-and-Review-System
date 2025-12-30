@@ -1,10 +1,16 @@
 :root {
-  --primary-red: #1a0000;
+  --primary-red: #f8f9fa;
+  /* Light background */
   --vibrant-red: #e50914;
-  --bg-dark: #0a0000;
-  --bg-gradient: linear-gradient(180deg, #1a0000 0%, #0a0000 100%);
-  --text-white: #ffffff;
-  --text-gray: #b3b3b3;
+  /* Keep the red brand color */
+  --bg-dark: #ffffff;
+  /* White background */
+  --bg-gradient: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+  --text-white: #1a1a1a;
+  /* Actually dark text for "white" variable in light mode */
+  --text-gray: #4a4a4a;
+  --card-bg: #ffffff;
+  --border-color: rgba(0, 0, 0, 0.1);
 }
 
 body {
@@ -15,15 +21,15 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--bg-dark);
-  background-image: var(--bg-gradient);
-  color: var(--text-white);
+  color: #1a1a1a;
   min-height: 100vh;
 }
 
 .navbar {
-  background-color: rgba(26, 0, 0, 0.9) !important;
+  background-color: rgba(255, 255, 255, 0.95) !important;
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 }
 
 .btn-primary {
@@ -37,10 +43,11 @@ body {
 }
 
 .card {
-  background-color: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: white;
-  transition: transform 0.3s ease;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  color: #1a1a1a;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
 .card:hover {
@@ -49,9 +56,9 @@ body {
 }
 
 .modal-content {
-  background-color: #1a0000;
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: #ffffff;
+  color: #1a1a1a;
+  border: 1px solid var(--border-color);
 }
 
 .modal-header {
@@ -64,17 +71,17 @@ body {
 
 .form-control,
 .form-select {
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: white;
+  background-color: #f8f9fa;
+  border: 1px solid var(--border-color);
+  color: #1a1a1a;
 }
 
 .form-control:focus,
 .form-select:focus {
-  background-color: rgba(255, 255, 255, 0.15);
+  background-color: #ffffff;
   border-color: var(--vibrant-red);
-  color: white;
-  box-shadow: 0 0 0 0.25rem rgba(229, 9, 20, 0.25);
+  color: #1a1a1a;
+  box-shadow: 0 0 0 0.25rem rgba(229, 9, 20, 0.1);
 }
 
 ::-webkit-scrollbar {
@@ -82,11 +89,11 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-dark);
+  background: #f8f9fa;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #330000;
+  background: #cccccc;
   border-radius: 4px;
 }
 
